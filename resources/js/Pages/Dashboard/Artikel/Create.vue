@@ -1,5 +1,5 @@
 <script setup>
-import { useForm } from '@inertiajs/vue3'
+import { useForm, Link } from '@inertiajs/vue3'
 import { watch } from 'vue'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
 
@@ -29,6 +29,12 @@ const submit = () => {
       <div class="max-w-3xl mx-auto">
         <!-- Header -->
         <div class="mb-8">
+          <Link :href="route('dashboard.artikel.index')" class="inline-flex items-center gap-2 text-secondary hover:text-white transition mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Kembali ke Daftar Artikel
+          </Link>
           <h1 class="text-2xl font-bold text-secondary">Tambah Artikel Baru</h1>
           <p class="text-gray-400 mt-2">Isi formulir di bawah untuk membuat artikel baru</p>
         </div>

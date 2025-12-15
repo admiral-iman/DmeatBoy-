@@ -1,7 +1,7 @@
 <script setup>
 import { watch, reactive } from 'vue'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
-import { router } from '@inertiajs/vue3';
+import { router, Link } from '@inertiajs/vue3';
 
 const props = defineProps({
     produk: Object
@@ -35,8 +35,14 @@ const errors = form.errors
             <div class="max-w-3xl mx-auto bg-[#2c2e33] rounded-xl shadow-lg p-6">
                 <!-- Header -->
                 <div class="mb-8">
-                    <h1 class="text-2xl font-bold text-secondary">Tambah Produk Baru</h1>
-                    <p class="text-gray-400 mt-2">Isi formulir di bawah untuk menambahkan produk baru</p>
+                    <Link :href="route('dashboard.produk.index')" class="inline-flex items-center gap-2 text-secondary hover:text-white transition mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali ke Daftar Produk
+                    </Link>
+                    <h1 class="text-2xl font-bold text-secondary">Edit Produk</h1>
+                    <p class="text-gray-400 mt-2">Perbarui informasi produk</p>
                 </div>
 
                 <!-- Form -->

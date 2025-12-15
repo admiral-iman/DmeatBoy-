@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
@@ -21,9 +20,7 @@ const showingNavigationDropdown = ref(false);
                             <!-- Logo -->
                             <div class="flex shrink-0 items-center">
                                 <Link :href="route('dashboard')">
-                                    <ApplicationLogo
-                                        class="block h-9 w-auto fill-current text-secondary"
-                                    />
+                                    <img src="/assets/logo.png" alt="Logo" class="h-16 w-auto">
                                 </Link>
                             </div>
 
@@ -49,6 +46,13 @@ const showingNavigationDropdown = ref(false);
                                     class="text-secondary hover:text-white"
                                 >
                                     Artikel
+                                </NavLink>
+                                <NavLink
+                                    :href="route('dashboard.orders.index')"
+                                    :active="route().current('dashboard.orders.*')"
+                                    class="text-secondary hover:text-white"
+                                >
+                                    Pesanan
                                 </NavLink>
                             </div>
                         </div>
@@ -157,6 +161,27 @@ const showingNavigationDropdown = ref(false);
                             class="text-secondary hover:text-white"
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('dashboard.produk.index')"
+                            :active="route().current('dashboard.produk.*')"
+                            class="text-secondary hover:text-white"
+                        >
+                            Produk
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('dashboard.artikel.index')"
+                            :active="route().current('dashboard.artikel.*')"
+                            class="text-secondary hover:text-white"
+                        >
+                            Artikel
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('dashboard.orders.index')"
+                            :active="route().current('dashboard.orders.*')"
+                            class="text-secondary hover:text-white"
+                        >
+                            Pesanan
                         </ResponsiveNavLink>
                     </div>
 

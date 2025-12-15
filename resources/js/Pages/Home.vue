@@ -432,7 +432,7 @@ const formatDate = (date) => {
                         Nikmati beberapa pilihan dari artikel berkualitas yang telah kami buat.
                     </p>
                     <p class="mt-6">
-                        <Link :href="route('produk')" class="text-sm/6 font-semibold text-secondary underline">
+                        <Link :href="route('artikel')" class="text-sm/6 font-semibold text-secondary underline">
                         Selengkapnya
                         <span aria-hidden="true">→</span>
                         </Link>

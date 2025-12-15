@@ -18,7 +18,12 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
-        return Inertia::render('Profile/Edit', [
+        // Use different component based on role (admin uses dashboard layout)
+        $component = ($request->user() && method_exists($request->user(), 'isAdmin') && $request->user()->isAdmin())
+            ? 'Dashboard/Profile/Edit'
+            : 'Profile/Edit';
+
+        return Inertia::render($component, [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => session('status'),
         ]);

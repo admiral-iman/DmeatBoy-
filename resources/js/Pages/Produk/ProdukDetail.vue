@@ -38,14 +38,16 @@
                 <!-- Quantity Selector -->
                 <div>
                     <label for="quantity" class="block text-base text-white font-medium mb-2">Kuantitas</label>
-                    <input type="number" id="quantity" min="1" value="1"
+                    <input type="number" id="quantity" min="1" v-model="quantity"
                         class="w-32 py-2 px-3 border border-gray-300 bg-gray-800 rounded-md text-white shadow-sm focus:outline-none focus:ring-secondary focus:border-secondary text-sm" />
                 </div>
 
                 <!-- Add to Cart Button -->
                 <button
-                    class="w-full bg-secondary text-primary py-3 px-5 rounded-full font-medium text-lg text-center hover:bg-secondary-dark hover:shadow-lg hover:scale-105 transition duration-300">
-                    Masukkan Keranjang
+                    @click="addToCart"
+                    :disabled="processing"
+                    class="w-full bg-secondary text-primary py-3 px-5 rounded-full font-medium text-lg text-center hover:bg-secondary-dark hover:shadow-lg hover:scale-105 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    {{ processing ? 'Menambahkan...' : 'Masukkan Keranjang' }}
                 </button>
 
                 <!-- Stock Info -->
@@ -88,12 +90,33 @@
 </template>
 
 <script setup>
-import { defineProps } from 'vue';
-import { Head } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Head, router } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import Footer from '@/Components/Footer.vue';
 
-defineProps({
+const props = defineProps({
     produk: Object,
 });
+
+const quantity = ref(1);
+const processing = ref(false);
+
+const addToCart = () => {
+    processing.value = true;
+    
+    router.post(route('cart.add'), {
+        produk_id: props.produk.id,
+        quantity: quantity.value
+    }, {
+        onSuccess: () => {
+            processing.value = false;
+            // Optional: Reset quantity after adding
+            quantity.value = 1;
+        },
+        onError: () => {
+            processing.value = false;
+        }
+    });
+};
 </script>

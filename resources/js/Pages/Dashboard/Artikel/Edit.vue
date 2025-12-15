@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, watch } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { router, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
 const props = defineProps({
@@ -34,6 +34,12 @@ function submit() {
       <div class="max-w-3xl mx-auto">
         <!-- Header -->
         <div class="mb-8">
+          <Link :href="route('dashboard.artikel.index')" class="inline-flex items-center gap-2 text-secondary hover:text-white transition mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Kembali ke Daftar Artikel
+          </Link>
           <h1 class="text-2xl font-bold text-secondary">
            Edit Artikel
           </h1>

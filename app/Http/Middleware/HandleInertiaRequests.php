@@ -34,6 +34,9 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'cartCount' => $request->user()
+                ? \App\Models\Cart::where('user_id', $request->user()->id)->count()
+                : 0,
         ];
     }
 }

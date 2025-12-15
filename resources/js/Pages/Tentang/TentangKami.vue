@@ -31,6 +31,36 @@ import Footer from '@/Components/Footer.vue';
             </div>
         </section>
 
+        <!-- Lokasi Kami (Universitas Muhammadiyah Malang) -->
+        <section class="bg-primary text-gray-100 py-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-4xl font-bold mb-6 text-center text-secondary">Lokasi Kami</h2>
+                <p class="text-center text-secondary/80 mb-8">Universitas Muhammadiyah Malang (UMM), Jl. Raya Tlogomas No.246, Malang, Jawa Timur</p>
+                <div class="rounded-xl overflow-hidden shadow-xl border border-gray-700">
+                    <iframe
+                        title="Peta Lokasi UMM"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7903.495292883322!2d112.5939910484916!3d-7.921406365545746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7881f5405daac1%3A0xb39e4847109109e4!2sUniversitas%20Muhammadiyah%20Malang%20(UMM%20III)!5e0!3m2!1sid!2sid!4v1764779321341!5m2!1sid!2sid"
+                        width="100%"
+                        height="420"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                    <div class="bg-[#313131] px-4 py-3 text-center border-t border-gray-700">
+                        <a 
+                            href="https://maps.google.com/?q=Universitas%20Muhammadiyah%20Malang"
+                            target="_blank" 
+                            rel="noopener"
+                            class="text-secondary hover:underline"
+                        >
+                            Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Why Us Section -->
         <section class="relative py-16 bg-cover w-full bg-center"
             style="background-image: url('https://mir-s3-cdn-cf.behance.net/project_modules/source/63c36c78306267.5ca7cc9650755.jpg');">
